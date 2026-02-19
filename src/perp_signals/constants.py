@@ -8,7 +8,19 @@ Override via env vars if needed.
 import os
 
 # Volume profile tick size (layer5_microstructure.py, layer5_vp.py)
-VP_TICK = float(os.getenv('SIGNALS_VP_TICK', '0.01'))
+# Volume profile tick size (layer5_microstructure.py, layer5_vp.py)
+# Used for bucketing, not necessarily exchange tick size
+VP_TICK = {
+    'ETH': 0.05,
+    'BTC': 1.0,
+    'SOL': 0.01,
+}
 
 # BTC/ETH correlation beta (layer3_correlation.py)
-BETA = float(os.getenv('SIGNALS_BETA', '0.85'))
+# BTC/ETH correlation beta (layer3_correlation.py)
+# Default keys, can be extended
+BETA = {
+    'ETH': 0.85,
+    'SOL': 0.75,
+    'BTC': 1.0,  # BTC vs BTC is 1.0
+}

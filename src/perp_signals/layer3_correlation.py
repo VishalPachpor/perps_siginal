@@ -16,15 +16,18 @@ def compute_correlation_signal(symbol: str) -> dict:
     Compare target asset return vs beta-adjusted BTC return.
     Significant divergence predicts snap-back.
     """
+    # Normalize symbol: strip venue suffix (e.g. 'ETHUSDT' → 'ETH')
+    base_sym = symbol.replace('USDT', '').replace('USD', '')
+
     now = time.time() * 1000
     window_ms = 15 * 60 * 1000  # 15 minutes
 
-    if 'BTC' in symbol:
+    if 'BTC' in base_sym:
         return {'signal': 'BTC_BASE', 'trade': False, 'divergence': 0}
 
     # Get returns from trade buffer
     btc_recent = [t for t in _get_buf().get_trades("BTC") if t['time'] > now - window_ms]
-    target_trades = _get_buf().get_trades("ETH") if 'ETH' in symbol else _get_buf().get_trades("SOL")
+    target_trades = _get_buf().get_trades("ETH") if 'ETH' in base_sym else _get_buf().get_trades("SOL")
     tgt_recent = [t for t in target_trades if t['time'] > now - window_ms]
 
     if len(btc_recent) < 20 or len(tgt_recent) < 20:
@@ -39,7 +42,7 @@ def compute_correlation_signal(symbol: str) -> dict:
         / tgt_recent[0]['price']
     )
 
-    beta = BETA.get(symbol, 1.0)
+    beta = BETA.get(base_sym, 1.0)
     expected = btc_ret * beta
     divergence = tgt_ret - expected
 

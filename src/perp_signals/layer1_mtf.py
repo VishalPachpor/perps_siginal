@@ -94,6 +94,8 @@ def get_mtf_bias(symbol: str) -> dict:
     - After ~15 min: 5m candles available
     - After ~45 min: 15m candles available (optional)
     """
+    # Normalize symbol: strip USDT/USD suffix to match buffer keys
+    symbol = symbol.replace('USDT', '').replace('USD', '')
     trades = _get_buf().get_trades(symbol)
 
     # Build synthetic candles from buffer trade data

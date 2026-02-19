@@ -18,7 +18,9 @@ def get_funding_signal(symbol: str) -> dict:
     Data source: Bybit WebSocket funding rate stored in buffer.
     """
     # Get funding rate from buffer (populated by bybit_ws.py)
-    fr = _get_buf().get_funding(symbol)
+    # get_funding() returns dict {'rate': float, 'next_time': int} per BufferProtocol
+    fr_data = _get_buf().get_funding(symbol)
+    fr = fr_data.get('rate', 0.0) if isinstance(fr_data, dict) else float(fr_data)
 
     # If no funding data yet, return neutral
     if fr == 0.0:

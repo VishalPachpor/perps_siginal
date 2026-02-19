@@ -20,8 +20,8 @@ def compute_ofi(trades, window_seconds: int = 120) -> float:
     recent = [t for t in trades if t['time'] > now - window_seconds * 1000]
     if len(recent) < 10:
         return 0.0
-    buy_v  = sum(t['qty'] for t in recent if not t['is_maker'])
-    sell_v = sum(t['qty'] for t in recent if t['is_maker'])
+    buy_v  = sum(t['qty'] for t in recent if not t.get('is_maker', False))
+    sell_v = sum(t['qty'] for t in recent if t.get('is_maker', False))
     total  = buy_v + sell_v
     return round((buy_v - sell_v) / total, 4) if total > 0 else 0.0
 
@@ -56,7 +56,7 @@ def get_orderflow_signals(symbol: str = 'ETH') -> dict:
     Composite order flow signal combining OFI (60%) and book (40%).
     """
     trades = _get_buf().get_trades(symbol)
-    bids, asks = _get_buf().get_book_snapshots(symbol)
+    bids, asks = _get_buf().get_depth(symbol)
 
     ofi      = compute_ofi(trades, 120)
     ofi_acc  = compute_ofi_acceleration(trades)

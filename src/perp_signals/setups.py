@@ -17,7 +17,7 @@ def detect_sweep_reversal(symbol: str = 'ETH') -> dict:
     Detects: price sweeps a recent high/low → reverses.
     Accuracy: 68-72% when confirmed by other layers.
     """
-    trades = _get_buf().get_trades(symbol) if hasattr(buffer, 'get_trades') else (_get_buf().get_trades("ETH") if symbol == 'ETH' else _get_buf().get_trades("SOL"))
+    trades = _get_buf().get_trades(symbol)
     now = time.time() * 1000
 
     last_5m = [t for t in trades if t['time'] > now - 300_000]
@@ -70,7 +70,7 @@ def detect_ofi_divergence(
     NOTE: This setup's confidence is flagged as OFI-derived
     so the aggregator can avoid double-counting (Fix 3).
     """
-    trades = _get_buf().get_trades(symbol) if hasattr(buffer, 'get_trades') else (_get_buf().get_trades("ETH") if symbol == 'ETH' else _get_buf().get_trades("SOL"))
+    trades = _get_buf().get_trades(symbol)
     now = time.time() * 1000
 
     last_3m = [t for t in trades if t['time'] > now - 180_000]
@@ -106,7 +106,7 @@ def detect_vwap_snap(
     Detects: price far from VWAP + order flow pushing back toward VWAP.
     """
     now = time.time() * 1000
-    trades = _get_buf().get_trades(symbol) if hasattr(buffer, 'get_trades') else (_get_buf().get_trades("ETH") if symbol == 'ETH' else _get_buf().get_trades("SOL"))
+    trades = _get_buf().get_trades(symbol)
     session = [t for t in trades if t['time'] > now - 4 * 3600 * 1000]
 
     if len(session) < 50 or not of_signals:
@@ -151,7 +151,7 @@ def detect_clean_breakout(
     Detects: price breaks range + volume expansion 1.8x + clean body.
     """
     now = time.time() * 1000
-    trades = _get_buf().get_trades(symbol) if hasattr(buffer, 'get_trades') else (_get_buf().get_trades("ETH") if symbol == 'ETH' else _get_buf().get_trades("SOL"))
+    trades = _get_buf().get_trades(symbol)
 
     last_3m = [t for t in trades if t['time'] > now - 180_000]
     prev_10m = [

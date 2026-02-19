@@ -24,6 +24,9 @@ class BufferProtocol(Protocol):
     def get_book_snapshots(self, symbol: str) -> deque:
         ...
 
+    def get_depth(self, symbol: str) -> tuple[list, list]:
+        ...
+
     def get_mark_price(self, symbol: str) -> float:
         ...
 

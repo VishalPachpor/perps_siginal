@@ -97,7 +97,11 @@ def compute_volume_profile(symbol: str, lookback_minutes: int = 60) -> dict:
     if len(recent) < 50:
         return {'in_lvn': False, 'poc': 0, 'profile': {}}
 
-    tick_size = VP_TICK.get('ETH', 0.01)
+    # Robust handling for VP_TICK (dict vs float)
+    if isinstance(VP_TICK, dict):
+        tick_size = VP_TICK.get('ETH', 0.01)
+    else:
+        tick_size = float(VP_TICK)
     if 'BTC' in symbol:
         tick_size = 0.001
 

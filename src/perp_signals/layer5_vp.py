@@ -24,8 +24,12 @@ def compute_volume_profile(symbol: str, lookback_minutes: int = 60) -> dict:
 
     # Adjust tick size based on asset?
     # For now use config
-    tick_size = VP_TICK.get('ETH', 0.01) # Default
-    if 'BTC' in symbol: tick_size = 0.001 # Tighter for BTC binary? Or wider? 
+    # Robust handling for VP_TICK (dict vs float)
+    if isinstance(VP_TICK, dict):
+        tick_size = VP_TICK.get(symbol, VP_TICK.get('ETH', 0.01))
+    else:
+        tick_size = float(VP_TICK)
+    if 'BTC' in symbol: tick_size = VP_TICK.get('BTC', 1.0) if isinstance(VP_TICK, dict) else 0.001
     # Actually binary options are 0.0-1.0. Tick 0.01 is fine.
     
     volume_profile = {}

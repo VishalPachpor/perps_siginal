@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: perp-signals
+Version: 0.1.0
+Summary: Venue-agnostic 6-layer signal stack for crypto scalping bots
+Requires-Python: >=3.11
+Requires-Dist: numpy>=1.26
+Requires-Dist: loguru>=0.7
